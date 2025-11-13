@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miles Fike | Portfolio</title>
+    <!-- Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for social media links -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for color palette and subtle animations */
+        :root {
+            /* Minimal Dark Palette */
+            --bg-dark: #1F2937; /* Primary Background: Dark Slate */
+            --bg-card: #374151; /* Card Background: Darker Gray */
+            --text-light: #F3F4F6; /* Primary Text: Off-White */
+            --accent: #34D399; /* Accent Color: Emerald Green */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            scroll-behavior: smooth;
+        }
+        /* Subtle animation for navigation links */
+        .nav-link {
+            transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+        }
+        .nav-link:hover {
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+            transform: translateY(-2px);
+        }
+        /* Subtle animation for project/experience cards (lift effect) */
+        .card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+        }
+        .social-icon {
+            color: var(--text-light);
+            transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+        }
+        .social-icon:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+        /* Custom style to shift the Schneider Electric logo focus right */
+        .schneider-img {
+            object-position: right;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Sticky Header/Navigation -->
+    <header class="sticky top-0 z-50 bg-gray-800/90 backdrop-blur-sm shadow-xl border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Name/Logo (Miles Fike) -->
+            <a href="#hero" class="text-2xl font-bold tracking-tight text-white hover:text-green-400 transition duration-300">
+                Miles Fike
+            </a>
+
+            <!-- Navigation Links - REORDERED: Projects, Experience, Education, Skills -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#projects" class="nav-link text-gray-300 border-b-2 border-transparent pb-1">Projects</a>
+                <a href="#experience" class="nav-link text-gray-300 border-b-2 border-transparent pb-1">Experience</a>
+                <a href="#education" class="nav-link text-gray-300 border-b-2 border-transparent pb-1">Education</a>
+                <a href="#skills" class="nav-link text-gray-300 border-b-2 border-transparent pb-1">Skills</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
+
+        <!-- 1. Hero/Introduction Section -->
+        <section id="hero" class="mb-20 pt-10 md:pt-20">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-10">
+                
+                <!-- Profile Picture (Image from URL) -->
+                <div class="flex-shrink-0">
+                    <img src="https://media.licdn.com/dms/image/v2/D4D03AQH0w_sRVgat7Q/profile-displayphoto-crop_800_800/B4DZiwX.qzHsAM-/0/1755305733256?e=1764806400&v=beta&t=CKebG3_VCe0kZ-ywzXwY7g4I3hwSRGYEIyI9cN61Q5Q" 
+                         alt="Miles Fike Profile Picture" 
+                         class="w-40 h-40 md:w-56 md:h-56 rounded-full shadow-2xl object-cover border-4 border-accent"
+                         onerror="this.onerror=null; this.src='https://placehold.co/224x224/374151/F3F4F6?text=MF'; this.alt='Profile picture placeholder';" />
+                </div>
+
+                <!-- Bio & Social Links -->
+                <div class="flex-grow text-center md:text-left">
+                    <h1 class="text-4xl sm:text-6xl font-extrabold mb-4 leading-tight">
+                        Hi, I'm <span class="text-accent">Miles Fike</span>.
+                    </h1>
+                    <p class="text-xl text-gray-400 mb-6">
+                        I am a Software Engineering Intern Candidate from Westerville, Ohio. Experienced in front-end and back-end development, I balance a double major in Computer Science and Classics, fueling my keen interest in <strong>Latin literature</strong>. Outside of academics, I enjoy exploring the <strong>Columbus Metro Parks</strong>.
+                    </p>
+                    
+                    <!-- Contact Info & Social Links - Combined Row -->
+                    <div class="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-3 mt-4 text-lg text-gray-300">
+                        
+                        <!-- Email -->
+                        <a href="mailto:mfike27@wooster.edu" class="flex items-center space-x-2 hover:text-accent transition duration-300" aria-label="Email: mfike27@wooster.edu">
+                            <i data-lucide="mail" class="w-5 h-5 text-accent"></i>
+                            <span>mfike27@wooster.edu</span>
+                        </a>
+
+                        <!-- Phone -->
+                        <a href="tel:6143269791" class="flex items-center space-x-2 hover:text-accent transition duration-300" aria-label="Phone Number: 614.326.9791">
+                            <i data-lucide="phone" class="w-5 h-5 text-accent"></i>
+                            <span>614.326.9791</span>
+                        </a>
+                        
+                        <!-- GitHub -->
+                        <a href="https://github.com/MilesFike" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub Profile">
+                            <i data-lucide="github" class="w-8 h-8"></i>
+                        </a>
+                        
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/miles-fike/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn Profile">
+                            <i data-lucide="linkedin" class="w-8 h-8"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Projects Section (First Content Section) -->
+        <section id="projects" class="mb-20">
+            <h2 class="text-4xl font-bold mb-10 border-b-4 border-accent inline-block pb-1">Projects</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project Card 1: EMNIST Character Recognition (Fall 2025) -->
+                <div class="card bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-600">
+                    <h3 class="text-2xl font-semibold text-accent mb-2">EMNIST Character Recognition</h3>
+                    <p class="text-sm text-gray-400 mb-3">Languages: Python | AI/ML: Neural Networks, Computer Vision</p>
+                    <p class="text-gray-300 mb-4">
+                        Developed a program to recognize characters in the EMNIST database using a <span class="font-semibold">convolutional neural network</span>. Achieved an accuracy above 90% on test images.
+                    </p>
+                    <!-- Link Removed -->
+                </div>
+
+                <!-- Project Card 2: myMeal Social Media App (Spring 2025) -->
+                <div class="card bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-600">
+                    <h3 class="text-2xl font-semibold text-accent mb-2">myMeal</h3>
+                    <p class="text-sm text-gray-400 mb-3">Languages: TypeScript | Tools: React Native, Figma</p>
+                    <p class="text-gray-300 mb-4">
+                        Created a user interface for a social media app for food images, commenting, and sharing recipes in a searchable catalog. Built for mobile use with React Native and TypeScript, and prototyped with Figma.
+                    </p>
+                    <!-- Link Removed -->
+                </div>
+
+                <!-- Project Card 3: Mighty Med Equip Database (Fall 2024) -->
+                <div class="card bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-600">
+                    <h3 class="text-2xl font-semibold text-accent mb-2">Mighty Med Equip</h3>
+                    <p class="text-sm text-gray-400 mb-3">Languages: SQL, HTML, CSS | Tools: Node.js, MySQL</p>
+                    <p class="text-300 mb-4">
+                        Designed a relational database using MySQL to store information on customers, products, and sales for a hypothetical retail business. Information was represented using a Node.js web page.
+                    </p>
+                    <!-- Link Removed -->
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- 3. Experience Section -->
+        <section id="experience" class="mb-20">
+            <h2 class="text-4xl font-bold mb-10 border-b-4 border-accent inline-block pb-1">Experiences</h2>
+            
+            <div class="space-y-8">
+                
+                <!-- Experience Item 1: Research Consultant Data Science (Summer 2025) -->
+                <div class="card bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-600">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <!-- Schneider Electric Photo (updated class for positioning) -->
+                        <div class="flex-shrink-0">
+                            <img src="https://www.reuters.com/resizer/v2/62YH53N7BJLU5J67KUEJ3OFVOE.jpg?auth=0d7cf5603f14c472a451d2f457464cafedd2ba9fb5018941c4dfb7aba764ed3a&width=640&quality=80" 
+                                alt="Schneider Electric Building" 
+                                class="w-full h-32 md:w-32 md:h-32 object-cover rounded-lg shadow-md border-2 border-gray-600 schneider-img"
+                                onerror="this.onerror=null; this.src='https://placehold.co/128x128/374151/F3F4F6?text=Schneider';" />
+                        </div>
+                        
+                        <!-- Text Content -->
+                        <div>
+                            <div class="flex justify-between items-start flex-wrap">
+                                <h3 class="text-2xl font-semibold text-accent">Research Consultant, Data Science</h3>
+                                <span class="text-gray-400 italic">Summer 2025</span>
+                            </div>
+                            <p class="text-xl text-gray-300 mb-2">SCHNEIDER ELECTRIC, Wooster, OH (via AMRE consulting)</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-400">
+                                <li>Provided guidance on writing a <span class="font-semibold">responsible AI framework</span> and assessing risk for a global organization.</li>
+                                <li>Analyzed latest developments in diverse AI policies and research to inform company's AI decisions.</li>
+                                <li>Assisted in drafting AI to automate tasks and experimented with AI prompt injection to explore existing controls.</li>
+                                <li>Offered recommendations for policy documentation, including optimized use of analytical models, LLM, and <span class="font-semibold">agentic AI</span>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2: STEM Zone Intern (Fall 2025-Present) -->
+                <div class="card bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-600">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <!-- STEM Zone Photo (Added with new link) -->
+                        <div class="flex-shrink-0">
+                            <img src="https://inside.wooster.edu/stem/wp-content/uploads/sites/39/2021/05/students.jpg" 
+                                alt="College of Wooster STEM Zone Students" 
+                                class="w-full h-32 md:w-32 md:h-32 object-cover rounded-lg shadow-md border-2 border-gray-600"
+                                onerror="this.onerror=null; this.src='https://placehold.co/128x128/374151/F3F4F6?text=STEM';" />
+                        </div>
+
+                        <!-- Text Content -->
+                        <div>
+                            <div class="flex justify-between items-start flex-wrap">
+                                <h3 class="text-2xl font-semibold text-accent">STEM Zone Intern</h3>
+                                <span class="text-gray-400 italic">Fall 2025 - Present</span>
+                            </div>
+                            <p class="text-xl text-gray-300 mb-2">COLLEGE OF WOOSTER, Wooster, OH</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-400">
+                                <li>Support instruction for course in <span class="font-semibold">Python</span>.</li>
+                                <li>Hold weekly office hours for tutoring services in computer and data sciences.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3: Library Access Student Services Assistant (Spring 2024-Present) -->
+                <div class="card bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-600">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <!-- Library Photo (Updated with new link) -->
+                        <div class="flex-shrink-0">
+                            <img src="https://cowhp.voices.wooster.edu/wp-content/uploads/sites/24/2010/11/P1040157.jpg" 
+                                alt="College of Wooster Library" 
+                                class="w-full h-32 md:w-32 md:h-32 object-cover rounded-lg shadow-md border-2 border-gray-600"
+                                onerror="this.onerror=null; this.src='https://placehold.co/128x128/374151/F3F4F6?text=Library';" />
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between items-start flex-wrap">
+                                <h3 class="text-2xl font-semibold text-accent">Library Access Student Services Assistant</h3>
+                                <span class="text-gray-400 italic">Spring 2024 - Present</span>
+                            </div>
+                            <p class="text-xl text-gray-300 mb-2">COLLEGE OF WOOSTER, Wooster, OH</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-400">
+                                <li>Offer information, process materials, and provide circulation functions for campus and interlibrary loan patrons.</li>
+                                <li>Maintain stacks and trained in Library of Congress classification system and CONSORT technologies.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- 4. Education Section -->
+        <section id="education" class="mb-20">
+            <h2 class="text-4xl font-bold mb-10 border-b-4 border-accent inline-block pb-1">Education</h2>
+            
+            <div class="bg-gray-700 p-8 rounded-xl shadow-lg border border-gray-600">
+                <!-- Education Information -->
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <!-- College of Wooster Photo -->
+                    <div class="flex-shrink-0">
+                        <img src="https://wooster.edu/wp-content/uploads/2023/09/spring-kauke.jpg" 
+                             alt="The College of Wooster, Kauke Hall in Spring" 
+                             class="w-32 h-32 md:w-48 md:h-32 object-cover rounded-lg shadow-md border-2 border-gray-600"
+                             onerror="this.onerror=null; this.src='https://placehold.co/192x128/374151/F3F4F6?text=Wooster+College';" />
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-semibold text-accent mb-2">The College of Wooster</h3>
+                        <p class="text-gray-300 text-lg">
+                            <span class="font-semibold">B.A., Computer Science and Classics</span> (Double Major)
+                        </p>
+                        <p class="text-gray-400 mt-1">
+                            Expected Graduation: May 2027 | GPA: 3.914
+                        </p>
+                        <p class="text-gray-400 mt-3">
+                            Recipient of the <span class="font-semibold">College Scholar Award</span> and <span class="font-semibold">Dean's List</span> each semester. Highly analytical and self-motivated, with studies abroad in Greece and Costa Rica enhancing adaptability and communication.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 5. Technical Skills Section (Extracted from Education) -->
+        <section id="skills" class="mb-20">
+            <h2 class="text-4xl font-bold mb-10 border-b-4 border-accent inline-block pb-1">Technical Skills</h2>
+            
+            <div class="bg-gray-700 p-8 rounded-xl shadow-lg border border-gray-600">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-6">
+                    
+                    <!-- Category 1: Languages -->
+                    <div>
+                        <p class="font-bold text-gray-300 mb-1">Languages</p>
+                        <p class="text-gray-400">Python, C, SQL, Java, JavaScript, Go, Julia, HTML, CSS, TypeScript</p>
+                    </div>
+
+                    <!-- Category 2: Tools & Frameworks -->
+                    <div>
+                        <p class="font-bold text-gray-300 mb-1">Tools & Frameworks</p>
+                        <p class="text-gray-400">React Native, Git, Flask, PyTest, Postman, Node.js, MySQL</p>
+                    </div>
+
+                    <!-- Category 3: AI/ML -->
+                    <div>
+                        <p class="font-bold text-gray-300 mb-1">AI & Data Science</p>
+                        <p class="text-gray-400">Agentic AI, Neural Networks, Model Context Protocol</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 mt-4 text-sm pt-4 border-t border-gray-600">
+                    Familiar with: Agile Methodologies, GitHub, Teams, Zoom, Microsoft Office, Google Suite.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 py-6 mt-10 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400 text-sm">
+            <p>&copy; <span id="current-year"></span> Miles Fike. Built with Tailwind CSS.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript to initialize Lucide icons and set current year -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Set current year in the footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Optional: Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
